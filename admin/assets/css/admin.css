@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --bg-dark: #121212;
     --sidebar-bg: #1A1A1A;
     --card-bg: #1E1E1E;
@@ -216,4 +216,63 @@ body {
 .btn-primary:hover {
     background-color: var(--accent);
     color: var(--bg-dark);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .sidebar-header {
+        width: 100%;
+    }
+    .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+    }
+    .sidebar-menu li {
+        width: auto;
+    }
+    .sidebar-menu li a {
+        padding: 10px 15px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        border-radius: 5px;
+    }
+    .sidebar-menu li a.active {
+        border-left: none;
+        border-bottom: 2px solid var(--text-main);
+    }
+    .sidebar-footer {
+        width: 100%;
+        padding: 10px 20px;
+    }
+    .btn-logout {
+        padding: 8px;
+    }
+    .admin-main {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+    .page-title {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 1.5rem;
+        gap: 10px;
+    }
+    .stat-card {
+        padding: 20px 15px;
+    }
+    .stat-value {
+        font-size: 2rem;
+    }
+    .table-responsive {
+        border: 0;
+    }
 }

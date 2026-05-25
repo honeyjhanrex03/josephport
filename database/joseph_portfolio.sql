@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 25, 2026 at 06:14 AM
+-- Generation Time: May 25, 2026 at 06:33 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -20,6 +20,25 @@ SET time_zone = "+00:00";
 --
 -- Database: `joseph_portfolio`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin_users`
+--
+
+CREATE TABLE `admin_users` (
+  `id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `admin_users`
+--
+
+INSERT INTO `admin_users` (`id`, `username`, `password`) VALUES
+(1, 'admin', '$2y$10$B6J/g4Shi8a7pKIOAhvvdeDElkDPfANqZPsJsi2V9USf/vOs5pqc2');
 
 -- --------------------------------------------------------
 
@@ -227,6 +246,13 @@ INSERT INTO `skills` (`id`, `name`, `level`, `icon`) VALUES
 --
 
 --
+-- Indexes for table `admin_users`
+--
+ALTER TABLE `admin_users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`);
+
+--
 -- Indexes for table `awards`
 --
 ALTER TABLE `awards`
@@ -283,6 +309,12 @@ ALTER TABLE `skills`
 --
 -- AUTO_INCREMENT for dumped tables
 --
+
+--
+-- AUTO_INCREMENT for table `admin_users`
+--
+ALTER TABLE `admin_users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `awards`
@@ -342,15 +374,3 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-- -   A d m i n   U s e r s   T a b l e 
- C R E A T E   T A B L E   ` a d m i n _ u s e r s `   ( 
-     ` i d `   i n t ( 1 1 )   N O T   N U L L   A U T O _ I N C R E M E N T , 
-     ` u s e r n a m e `   v a r c h a r ( 5 0 )   N O T   N U L L , 
-     ` p a s s w o r d `   v a r c h a r ( 2 5 5 )   N O T   N U L L , 
-     P R I M A R Y   K E Y   ( ` i d ` ) , 
-     U N I Q U E   K E Y   ` u s e r n a m e `   ( ` u s e r n a m e ` ) 
- )   E N G I N E = I n n o D B   D E F A U L T   C H A R S E T = u t f 8 m b 4   C O L L A T E = u t f 8 m b 4 _ g e n e r a l _ c i ; 
- 
- I N S E R T   I N T O   ` a d m i n _ u s e r s `   ( ` u s e r n a m e ` ,   ` p a s s w o r d ` )   V A L U E S   ( ' a d m i n ' ,   ' \ \ \ . d D q 0 / J 9 / l Q p 9 X 3 / O u G 6 0 / 2 2 . G / x 6 G 8 x 9 . c . d . / f 8 . Z . Z ' ) ; 
-  
- 
