@@ -1,0 +1,8 @@
+# API Secrets
+/config/secrets.php
+
+# Database Configuration (contains live DB password)
+/config/db.php
+
+# Ignored uploads (if we don't want to push local test images)
+# /uploads/
