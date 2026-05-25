@@ -4,6 +4,23 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     
     <script>
+        // Sidebar Toggle Logic
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const adminSidebar = document.getElementById('adminSidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        if (sidebarToggle && adminSidebar && sidebarOverlay) {
+            sidebarToggle.addEventListener('click', () => {
+                adminSidebar.classList.add('show');
+                sidebarOverlay.style.display = 'block';
+            });
+
+            sidebarOverlay.addEventListener('click', () => {
+                adminSidebar.classList.remove('show');
+                sidebarOverlay.style.display = 'none';
+            });
+        }
+
         // Global SweetAlert Logic for Notifications
         <?php if(isset($_SESSION['success'])): ?>
             Swal.fire({

@@ -36,8 +36,19 @@ if ($current_page == 'index') $current_page = 'dashboard';
 </head>
 <body>
 
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <h5 class="mb-0 text-white fw-bold" style="font-family: 'Orbitron', sans-serif; letter-spacing: 1px;">JRB ADMIN</h5>
+        <button id="sidebarToggle" class="btn btn-outline-light border-0 px-2 py-1">
+            <i class="fa-solid fa-bars fs-4"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); z-index: 1045; backdrop-filter: blur(2px);"></div>
+
     <!-- Sidebar -->
-    <div class="admin-sidebar">
+    <div class="admin-sidebar" id="adminSidebar">
         <div class="sidebar-header">
             JRB ADMIN
         </div>
