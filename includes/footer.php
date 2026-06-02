@@ -12,13 +12,28 @@
                         <p class="text-mid mt-3 pe-lg-4" style="line-height: 1.8;">
                             Building clean, intuitive, and professional digital experiences. Open for opportunities to enhance my technical and leadership skills.
                         </p>
+<?php
+if (!isset($profile)) {
+    $stmt_footer = $pdo->query("SELECT * FROM profile LIMIT 1");
+    $profile = $stmt_footer->fetch();
+}
+?>
                         <div class="d-flex gap-3 mt-4">
-                            <a href="https://www.linkedin.com/in/josephrenz-binondo-388a75408/" target="_blank" class="social-icon">
+                            <?php if(!empty($profile['linkedin'])): ?>
+                            <a href="<?= htmlspecialchars($profile['linkedin']) ?>" target="_blank" class="social-icon">
                                 <i class="fa-brands fa-linkedin-in"></i>
                             </a>
-                            <a href="mailto:josephrenz.binondo@yahoo.com" class="social-icon">
+                            <?php endif; ?>
+                            <?php if(!empty($profile['github'])): ?>
+                            <a href="<?= htmlspecialchars($profile['github']) ?>" target="_blank" class="social-icon">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <?php endif; ?>
+                            <?php if(!empty($profile['email'])): ?>
+                            <a href="mailto:<?= htmlspecialchars($profile['email']) ?>" class="social-icon">
                                 <i class="fa-solid fa-envelope"></i>
                             </a>
+                            <?php endif; ?>
                         </div>
                     </div>
                     

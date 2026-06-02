@@ -170,15 +170,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submit_contact'])) {
                 <div class="mt-5 text-center text-lg-start">
                     <h6 class="text-white mb-3 text-uppercase" style="letter-spacing: 2px;">Social Profiles</h6>
                     <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
-                        <a href="https://www.linkedin.com/in/josephrenz-binondo-388a75408/" target="_blank" class="social-icon">
+                        <?php
+                        if (!isset($profile)) {
+                            $stmt_profile = $pdo->query("SELECT * FROM profile LIMIT 1");
+                            $profile = $stmt_profile->fetch();
+                        }
+                        ?>
+                        <?php if(!empty($profile['linkedin'])): ?>
+                        <a href="<?= htmlspecialchars($profile['linkedin']) ?>" target="_blank" class="social-icon">
                             <i class="fa-brands fa-linkedin-in"></i>
                         </a>
-                        <a href="https://github.com" target="_blank" class="social-icon">
+                        <?php endif; ?>
+                        <?php if(!empty($profile['github'])): ?>
+                        <a href="<?= htmlspecialchars($profile['github']) ?>" target="_blank" class="social-icon">
                             <i class="fa-brands fa-github"></i>
                         </a>
-                        <a href="https://facebook.com" target="_blank" class="social-icon">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

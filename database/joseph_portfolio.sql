@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 25, 2026 at 06:33 AM
+-- Generation Time: Jun 02, 2026 at 01:22 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -159,15 +159,16 @@ CREATE TABLE `profile` (
   `career_objective` text NOT NULL,
   `email` varchar(255) NOT NULL,
   `phone` varchar(50) NOT NULL,
-  `linkedin` varchar(255) NOT NULL
+  `linkedin` varchar(255) NOT NULL,
+  `github` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `profile`
 --
 
-INSERT INTO `profile` (`id`, `image`, `course`, `year`, `hero_title`, `hero_tagline`, `about_text`, `career_objective`, `email`, `phone`, `linkedin`) VALUES
-(1, 'assets/images/1779681272_joseph.jpg', 'Bachelor of Science in Information Systems', '2nd Year', 'Joseph Renz Binondo', 'Developer., UI/UX Designer., Leader., IS Student.', 'Dedicated to enhancing technical, communication, and leadership skills while building clean, intuitive, and highly professional digital experiences.', 'Dedicated and motivated Information Systems student seeking opportunities to enhance technical, communication, and leadership skills while gaining professional experience in the IT industry.', 'josephrenz.binondo@yahoo.com', '09945866259', 'https://www.linkedin.com/in/josephrenz-binondo-388a75408/');
+INSERT INTO `profile` (`id`, `image`, `course`, `year`, `hero_title`, `hero_tagline`, `about_text`, `career_objective`, `email`, `phone`, `linkedin`, `github`) VALUES
+(1, 'assets/images/1779681272_joseph.jpg', 'Bachelor of Science in Information Systems', '2nd Year', 'Joseph Renz Binondo', 'Developer., UI/UX Designer., Leader., IS Student.', 'Dedicated to enhancing technical, communication, and leadership skills while building clean, intuitive, and highly professional digital experiences.', 'Dedicated and motivated Information Systems student seeking opportunities to enhance technical, communication, and leadership skills while gaining professional experience in the IT industry.', 'josephrenz.binondo@yahoo.com', '09945866259', 'https://www.linkedin.com/in/josephrenz-binondo-388a75408/', 'https://github.com/josephrenzb-design');
 
 -- --------------------------------------------------------
 

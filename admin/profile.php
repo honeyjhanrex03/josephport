@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['save_profile'])) {
     $email = $_POST['email'];
     $phone = $_POST['phone'];
     $linkedin = $_POST['linkedin'];
+    $github = $_POST['github'] ?? '';
     $course = $_POST['course'] ?? '';
     $year = $_POST['year'] ?? '';
     
@@ -38,8 +39,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['save_profile'])) {
         }
     }
     
-    $updateStmt = $pdo->prepare("UPDATE profile SET hero_title=?, hero_tagline=?, about_text=?, career_objective=?, email=?, phone=?, linkedin=?, course=?, year=?, image=? WHERE id=?");
-    $updateStmt->execute([$hero_title, $hero_tagline, $about_text, $career_objective, $email, $phone, $linkedin, $course, $year, $imagePath, $profile['id']]);
+    $updateStmt = $pdo->prepare("UPDATE profile SET hero_title=?, hero_tagline=?, about_text=?, career_objective=?, email=?, phone=?, linkedin=?, github=?, course=?, year=?, image=? WHERE id=?");
+    $updateStmt->execute([$hero_title, $hero_tagline, $about_text, $career_objective, $email, $phone, $linkedin, $github, $course, $year, $imagePath, $profile['id']]);
     
     $_SESSION['success'] = "Profile & Settings updated successfully!";
     echo "<script>window.location.href='';</script>";
@@ -102,17 +103,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['save_profile'])) {
     <div class="admin-card">
         <h5 class="mb-4">Contact Information</h5>
         <div class="row g-4">
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <label class="form-label">Email Address</label>
                 <input type="email" class="form-control" name="email" value="<?= htmlspecialchars($profile['email']) ?>">
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <label class="form-label">Phone Number</label>
                 <input type="text" class="form-control" name="phone" value="<?= htmlspecialchars($profile['phone']) ?>">
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <label class="form-label">LinkedIn URL</label>
-                <input type="url" class="form-control" name="linkedin" value="<?= htmlspecialchars($profile['linkedin']) ?>">
+                <input type="url" class="form-control" name="linkedin" value="<?= htmlspecialchars($profile['linkedin'] ?? '') ?>">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">GitHub URL</label>
+                <input type="url" class="form-control" name="github" value="<?= htmlspecialchars($profile['github'] ?? '') ?>">
             </div>
             <div class="col-12 text-end mt-4">
                 <button type="submit" name="save_profile" class="btn btn-primary"><i class="fa-solid fa-save me-2"></i> Save Changes</button>

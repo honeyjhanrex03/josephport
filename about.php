@@ -74,6 +74,18 @@ $awards = $stmtAwards->fetchAll();
                         </div>
                     </div>
                     <?php endif; ?>
+                    
+                    <?php if(!empty($profile['github'])): ?>
+                    <div class="col-sm-6 d-flex align-items-center">
+                        <div class="bg-dark p-3 rounded-circle me-3 border border-secondary border-opacity-50 text-center" style="width: 50px; height: 50px;">
+                            <i class="fa-brands fa-github text-white"></i>
+                        </div>
+                        <div>
+                            <small class="text-mid d-block">GitHub</small>
+                            <a href="<?= htmlspecialchars($profile['github']) ?>" target="_blank" class="text-white fw-medium text-decoration-none">View Profile</a>
+                        </div>
+                    </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
